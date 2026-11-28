@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="LORD MANAGER — painel inteligente de gestão financeira.">
+  <title>LORD MANAGER | Gestão financeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>LORD<span class="brand-light">MANAGER</span><small>GESTÃO FINANCEIRA</small></span></a>
+    <div class="workspace"><span class="avatar">LT</span><span><b>Meu negócio</b><small>Plano individual</small></span><span class="dots">•••</span></div>
+    <nav class="nav">
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <a class="nav-link active" href="#dashboard" data-view="dashboard"><span>▦</span> Visão geral</a>
+      <a class="nav-link" href="#transactions" data-view="transactions"><span>⇄</span> Lançamentos</a>
+      <a class="nav-link" href="#categories" data-view="categories"><span>◫</span> Categorias</a>
+      <a class="nav-link" href="#budgets" data-view="budgets"><span>◎</span> Planejamento</a>
+      <a class="nav-link" href="#reports" data-view="reports"><span>▤</span> Relatórios</a>
+      <p class="nav-label second">PREFERÊNCIAS</p>
+      <a class="nav-link" href="#settings" data-view="settings"><span>⚙</span> Configurações</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><b>Organize seu futuro.</b><p>Tenha clareza sobre cada decisão financeira.</p><button id="helpBtn">Central de ajuda <span>↗</span></button></div><div class="profile"><span class="avatar profile-avatar">LT</span><span><b>Lord Thomas</b><small>Administrador</small></span><span class="dots">•••</span></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Visão geral</b></div>
+      <div class="top-actions"><span class="date-label" id="today"></span><button class="icon-btn" title="Notificações">♧<i></i></button><button class="top-avatar">LT</button></div>
+    </header>
+
+    <section class="page active-page" id="dashboard">
+      <div class="page-heading"><div><div class="eyebrow">PAINEL FINANCEIRO</div><h1>Visão geral</h1><p>Acompanhe a saúde financeira do seu negócio em um só lugar.</p></div><button class="primary-btn" id="newLaunch">＋ Novo lançamento</button></div>
+      <div class="period-row"><span>Resumo financeiro</span><select id="period"><option value="month">Este mês</option><option value="all">Todo o período</option></select></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Saldo disponível</span><span class="stat-icon violet">◈</span></div><div class="stat-value" id="balance">R$ 0,00</div><div class="stat-foot"><span class="positive">●</span> Saldo acumulado</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Receitas</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="income">R$ 0,00</div><div class="stat-foot">Entradas registradas</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Despesas</span><span class="stat-icon red">↘</span></div><div class="stat-value" id="expense">R$ 0,00</div><div class="stat-foot">Saídas registradas</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Resultado do período</span><span class="stat-icon blue">⌁</span></div><div class="stat-value" id="result">R$ 0,00</div><div class="stat-foot">Receitas menos despesas</div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h2>Fluxo financeiro</h2><p>Comparativo de entradas e saídas</p></div><span class="legend"><i class="legend-in"></i> Receitas <i class="legend-out"></i> Despesas</span></div><div class="chart-wrap"><canvas id="flowChart"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h2>Despesas por categoria</h2><p>Distribuição dos gastos</p></div><button class="more-btn" data-go="categories">•••</button></div><div class="donut-wrap"><canvas id="categoryChart"></canvas><div class="donut-center"><b id="donutTotal">R$ 0</b><small>Total gasto</small></div></div><div class="category-legend" id="categoryLegend"><p class="empty">Adicione despesas para visualizar.</p></div></article>
+      </div>
+      <article class="panel transactions-panel"><div class="panel-head"><div><h2>Últimos lançamentos</h2><p>Movimentações recentes da sua conta</p></div><button class="text-btn" data-go="transactions">Ver todos <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>DATA</th><th>TIPO</th><th class="right">VALOR</th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+      <div class="demo-note">🔒 Seus dados ficam salvos neste navegador. Esta versão é uma demonstração local, sem conexão bancária.</div>
+    </section>
+
+    <section class="page" id="transactions">
+      <div class="page-heading"><div><div class="eyebrow">CONTROLE DE CAIXA</div><h1>Lançamentos</h1><p>Registre e acompanhe todas as entradas e saídas.</p></div><button class="primary-btn" id="newLaunch2">＋ Novo lançamento</button></div>
+      <article class="panel"><div class="panel-head"><div><h2>Movimentações</h2><p>Histórico completo</p></div><input class="search-input" id="searchTx" placeholder="Buscar lançamento..."></div><div class="table-scroll"><table><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>DATA</th><th>TIPO</th><th class="right">VALOR</th><th></th></tr></thead><tbody id="allRows"></tbody></table></div></article>
+    </section>
+    <section class="page" id="categories">
+      <div class="page-heading"><div><div class="eyebrow">ORGANIZAÇÃO</div><h1>Categorias</h1><p>Entenda para onde seu dinheiro está indo.</p></div></div>
+      <div class="category-grid" id="categoryCards"></div>
+    </section>
+    <section class="page" id="budgets">
+      <div class="page-heading"><div><div class="eyebrow">PLANEJAMENTO</div><h1>Planejamento</h1><p>Defina limites para manter suas finanças sob controle.</p></div><button class="primary-btn" id="budgetBtn">＋ Definir orçamento</button></div>
+      <div class="budget-list panel" id="budgetList"><p class="empty">Nenhum orçamento definido. Crie um limite mensal para uma categoria.</p></div>
+    </section>
+    <section class="page" id="reports">
+      <div class="page-heading"><div><div class="eyebrow">ANÁLISE DE RESULTADOS</div><h1>Relatórios</h1><p>Tenha uma visão clara do desempenho financeiro.</p></div><button class="secondary-btn" id="exportCsv">↓ Exportar CSV</button></div>
+      <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Total de lançamentos</span><span class="stat-icon violet">▤</span></div><div class="stat-value" id="countReport">0</div></article><article class="stat-card"><div class="stat-top"><span>Ticket médio de despesas</span><span class="stat-icon red">↘</span></div><div class="stat-value" id="avgReport">R$ 0,00</div></article><article class="stat-card"><div class="stat-top"><span>Maior receita</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="maxReport">R$ 0,00</div></article><article class="stat-card"><div class="stat-top"><span>Saldo acumulado</span><span class="stat-icon blue">◈</span></div><div class="stat-value" id="balanceReport">R$ 0,00</div></article></div>
+      <article class="panel"><div class="panel-head"><div><h2>Resumo por categoria</h2><p>Total de receitas e despesas por grupo</p></div></div><div class="table-scroll"><table><thead><tr><th>CATEGORIA</th><th>LANÇAMENTOS</th><th class="right">TOTAL</th></tr></thead><tbody id="reportRows"></tbody></table></div></article>
+    </section>
+    <section class="page" id="settings">
+      <div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS</div><h1>Configurações</h1><p>Personalize sua experiência de gestão.</p></div></div>
+      <article class="panel settings-panel"><h2>Dados locais</h2><p>Os registros desta demonstração são armazenados no armazenamento local do navegador.</p><button class="danger-btn" id="clearData">Apagar todos os lançamentos</button><hr><h2>Sobre o LORD MANAGER</h2><p>Versão demonstrativa para gestão financeira individual.</p><p class="muted">Para produção, conecte uma API segura, autenticação e banco de dados no servidor.</p></article>
+    </section>
+    <footer>© <span id="year"></span> LORD MANAGER <span>•</span> Gestão inteligente, decisões melhores.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="launchModal"><form class="modal" id="launchForm"><button type="button" class="modal-close" data-close>×</button><div class="eyebrow">NOVA MOVIMENTAÇÃO</div><h2>Adicionar lançamento</h2><p>Preencha os dados da movimentação financeira.</p>
+  <label>Descrição<input id="description" required maxlength="70" placeholder="Ex.: Venda de produto"></label>
+  <div class="form-row"><label>Tipo<select id="type"><option value="income">Receita</option><option value="expense">Despesa</option></select></label><label>Valor (R$)<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0,00"></label></div>
+  <div class="form-row"><label>Categoria<select id="category"></select></label><label>Data<input id="date" type="date" required></label></div>
+  <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancelar</button><button class="primary-btn" type="submit">Salvar lançamento</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
